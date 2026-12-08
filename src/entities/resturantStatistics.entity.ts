@@ -10,7 +10,7 @@ import { ViewColumn, ViewEntity } from "typeorm";
     name: "restaurant_statistics",
     expression: `
         SELECT
-            r."id"                          AS "resturantId",
+            r."id"                          AS "restaurantId",
             r."name"                        AS "name",
             r."city"                        AS "city",
             COALESCE(rc."reviewCount", 0)   AS "reviewCount",
@@ -45,7 +45,7 @@ import { ViewColumn, ViewEntity } from "typeorm";
 export class RestaurantStatistics {
 
     @ViewColumn()
-    resturantId: number;
+    restaurantId: number;
 
     @ViewColumn()
     name: string;

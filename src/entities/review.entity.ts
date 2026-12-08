@@ -1,4 +1,4 @@
-import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn, RelationId, Unique, UpdateDateColumn } from "typeorm";
+import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn, RelationId, Unique, UpdateDateColumn, VersionColumn } from "typeorm";
 import type { Relation } from "typeorm";
 import { User } from "./user.entity.js";
 import { Resturant } from "./resturant.entity.js";
@@ -11,7 +11,7 @@ import { Resturant } from "./resturant.entity.js";
 export class Review {
 
     @PrimaryGeneratedColumn()
-    id: number;
+    id?: number;                                //-> conviene usare sempre "nome"?:"type"
 
     @Column()
     rating: number
@@ -24,6 +24,9 @@ export class Review {
 
     @UpdateDateColumn()
     updatedAt: Date;
+
+    @VersionColumn({ default: 1 })
+    version: number
 
     @ManyToOne(() => User, (user) => user.reviews, {
         nullable: false,
@@ -39,9 +42,11 @@ export class Review {
     @JoinColumn({ name: "resturantId" })
     resturant: Relation<Resturant>
 
-    @RelationId((review: Review) => review.user)
+    // metodo 1 direttamente la relazione tramite stringa
+    @RelationId("user")
     readonly userId: number;
 
+    // metodo 2 arrow function
     @RelationId((review: Review) => review.resturant)
     readonly resturantId: number;
 }
